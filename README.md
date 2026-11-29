@@ -8,7 +8,10 @@ Class management SaaS for sports schools and independent coaches. Product requir
 turma-certa/
   frontend/     Next.js (App Router), TypeScript, Tailwind
   backend/      Node.js, Express, TypeScript, Zod
+  mobile/       Expo app for managers, teachers, students and guardians
+  packages/     Shared workspaces: api client, types, design tokens
   migrations/   SQL for the Supabase SQL Editor
+  docs/         Pilot and mobile checklists
 ```
 
 The frontend authenticates with Supabase. The API validates the JWT, resolves the user's role and permissions in the organization, and writes to Postgres with the service role, always scoped to the organization.
@@ -29,6 +32,8 @@ npm run dev
 
 - App: http://localhost:3000
 - API health: http://localhost:3001/health
+
+Mobile: copy `mobile/.env.example` to `mobile/.env`, then `npm run dev:mobile` starts Expo and the API. Details in `mobile/README.md`.
 
 Demo data for the organization named in `backend/src/scripts/seed-demo.ts`:
 
